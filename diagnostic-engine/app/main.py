@@ -6,9 +6,9 @@ app = FastAPI(
     version="0.1.0"
 )
 
-app.get("/")
+@app.get("/")
 def root():
-    return {"message : bienvenue sur SysLens API"}
+    return {"message": "Bienvenue sur SysLens API"}
 
 @app.get("/api/health")
 def health():
