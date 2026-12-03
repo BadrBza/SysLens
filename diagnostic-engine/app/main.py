@@ -1,24 +1,13 @@
 from fastapi import FastAPI
+from app.api.model import router as model_router
 
 app = FastAPI(
     title="SysLens API",
-    description="App de diagnostique système par IA",
     version="0.1.0"
 )
 
-@app.get("/")
-def root():
-    return {"message": "Bienvenue sur SysLens API"}
+app.include_router(model_router)
 
-@app.get("/api/health")
-def health():
-    return {
-        "status": "OK",
-        "service": "SysLens Backend"
-}
 
-@app.put("/api/test")
-def test(input):
-    return {
-        "reponse" : input
-}
+
+
