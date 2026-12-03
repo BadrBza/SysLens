@@ -17,34 +17,21 @@ from collectors.disk import (
 def main():
     result = get_cpu_usage()
 
-    
+    print(json.dumps(result, indent=4))
 
-    # Afficher le résultat sous forme JSON
-    print(json.dumps(
-        result.model_dump(mode="json"),
-        indent=4
-    ))
-
-    # Vérifications
-    assert result.success is True
-    assert result.function == "get_cpu_usage"
-    assert result.data is not None
+    assert 0 <= result["cpu_usage_percent"] <= 100
+    assert result["physical_cores"] is None or result["physical_cores"] > 0
+    assert result["logical_processors"] is None or result["logical_processors"] > 0
 
     print("\n✅ CPU collector fonctionne correctement !")
 
     print("\n========== CPU PAR CŒUR ==========")
 
 
-    result2 = get_cpu_per_core()  # Exécution du collector
+    result2 = get_cpu_per_core()
 
-    print(json.dumps(
-        result2.model_dump(mode="json"),
-        indent=4
-    ))
-
-    assert result2.success is True
-    assert result2.function == "get_cpu_per_core"
-    assert result2.data is not None
+    print(json.dumps(result2, indent=4))
+    assert result2["cores_usage_percent"]
 
     print("✅ CPU par cœur fonctionne correctement !")
 
@@ -52,11 +39,9 @@ def main():
     result = get_disk_usage()
 
     print("\n========== DISK USAGE ==========")
-    print(json.dumps(result.model_dump(mode="json"), indent=4))
+    print(json.dumps(result, indent=4))
 
-    assert result.success is True
-    assert result.function == "get_disk_usage"
-    assert result.data is not None
+    assert "partitions" in result
 
     print("CPU-independent: Disk usage fonctionne !")
 
@@ -65,11 +50,9 @@ def main():
     result2 = get_disk_io()
 
     print("\n========== DISK IO ==========")
-    print(json.dumps(result2.model_dump(mode="json"), indent=4))
+    print(json.dumps(result2, indent=4))
 
-    assert result2.success is True
-    assert result2.function == "get_disk_io"
-    assert result2.data is not None
+    assert "disks" in result2
 
     print("Disk IO fonctionne !")
 
@@ -78,11 +61,9 @@ def main():
     result3 = get_disk_partitions()
 
     print("\n========== DISK PARTITIONS ==========")
-    print(json.dumps(result3.model_dump(mode="json"), indent=4))
+    print(json.dumps(result3, indent=4))
 
-    assert result3.success is True
-    assert result3.function == "get_disk_partitions"
-    assert result3.data is not None
+    assert "partitions" in result3
 
     print("Disk partitions fonctionne !")
 
